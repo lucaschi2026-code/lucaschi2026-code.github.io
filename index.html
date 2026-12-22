@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#0b0d10" />
   <title>Lucas Chi | Mechanical Engineering, University of Waterloo</title>
-  <meta name="description" content="Lucas Chi is a mechanical engineering student at the University of Waterloo. He designs and builds hardware: a 5-axis robot arm, a pan/tilt ball launcher and a custom macropad." />
+  <meta name="description" content="Lucas Chi is a mechanical engineering student at the University of Waterloo. Projects include a 5-axis robot arm, a pan/tilt ball launcher and a custom macropad." />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <canvas id="flow" class="flow" aria-hidden="true"></canvas>
   <a class="skip" href="#main">Skip to content</a>
 
   <!-- Reusable icons -->
@@ -29,7 +30,7 @@
       <a class="wordmark" href="#top">Lucas Chi</a>
       <nav aria-label="Main">
         <ul class="nav">
-          <li><a class="nav-link" href="#work">Work</a></li>
+          <li><a class="nav-link" href="#work">Projects</a></li>
           <li class="nav-hide"><a class="nav-link" href="#experience">Experience</a></li>
           <li class="nav-hide"><a class="nav-link" href="#skills">Skills</a></li>
           <li class="nav-hide"><a class="nav-link" href="#contact">Contact</a></li>
@@ -47,10 +48,9 @@
   <main id="main">
     <!-- Hero -->
     <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="hero-bg" aria-hidden="true"></div>
       <div class="wrap hero-inner">
       <div class="hero-copy">
-        <p class="eyebrow">Mechanical Engineering <span class="eyebrow-year">’31</span> · University of Waterloo</p>
+        <p class="eyebrow">Mechanical Engineering <span class="eyebrow-year">’31</span> <span class="eyebrow-dot">·</span> <span class="eyebrow-school">University of Waterloo</span></p>
         <h1 id="hero-title">Lucas Chi</h1>
         <p class="lede">I design and build hardware, from CAD and hand calcs to printed parts, PCBs and the code that drives them. My latest build is Talos, a 5-axis robot arm I co-designed with a teammate and control live from MuJoCo.</p>
         <div class="actions">
@@ -69,20 +69,24 @@
         <h2 class="section-title" id="work-title">Projects</h2>
 
         <!-- Talos -->
-        <article class="project" aria-labelledby="p-talos">
+        <article class="project project-wide" aria-labelledby="p-talos">
+          <header class="project-head">
+            <h3 id="p-talos">Talos</h3>
+            <p class="meta">Robot arm · Oct 2026 – now</p>
+          </header>
           <div class="project-media">
             <a class="shot shot-main" href="img/talos-sim-live-1200.webp" target="_blank" rel="noopener">
-              <img src="img/talos-sim-live-1200.webp" srcset="img/talos-sim-live-700.webp 700w, img/talos-sim-live-1200.webp 1200w" sizes="(min-width: 900px) 52vw, 92vw" width="1200" height="900" loading="lazy" alt="The physical Talos arm reaching across a red table while a laptop beside it shows the same arm in a MuJoCo simulation." />
+              <img src="img/talos-sim-live-1200.webp" srcset="img/talos-sim-live-700.webp 700w, img/talos-sim-live-1200.webp 1200w" sizes="(min-width: 1180px) 1084px, 92vw" width="1200" height="900" loading="lazy" alt="The physical Talos arm reaching across a red table while a laptop beside it shows the same arm in a MuJoCo simulation." />
               <span class="chip">Live control from MuJoCo</span>
               <span class="sr-only">(opens full-size image in a new tab)</span>
             </a>
             <div class="shot-row">
-              <a class="shot shot-light" href="img/talos-cad-560.webp" target="_blank" rel="noopener">
-                <img src="img/talos-cad-560.webp" width="559" height="627" loading="lazy" alt="SolidWorks render of the Talos assembly: octagonal base, turntable, two windowed links and the gripper." />
+              <a class="shot" href="img/talos-cad-560.webp" target="_blank" rel="noopener">
+                <img src="img/talos-cad-400.webp" srcset="img/talos-cad-200.webp 200w, img/talos-cad-400.webp 400w, img/talos-cad-560.webp 559w" sizes="(min-width: 1180px) 354px, 30vw" width="559" height="627" loading="lazy" alt="SolidWorks render of the Talos assembly: octagonal base, turntable, two windowed links and the gripper." />
                 <span class="chip">SolidWorks CAD</span>
                 <span class="sr-only">(opens full-size image in a new tab)</span>
               </a>
-              <a class="shot shot-light" href="img/talos-torque-1000.webp" target="_blank" rel="noopener">
+              <a class="shot shot-fit shot-plot" href="img/talos-torque-1000.webp" target="_blank" rel="noopener">
                 <img src="img/talos-torque-1000.webp" width="1000" height="663" loading="lazy" alt="MATLAB plot of shoulder torque against shoulder angle with the arm straight. The load peaks near 1.8 newton metres at horizontal, above the one-third-stall line and below the 2.94 newton metre stall line." />
                 <span class="chip">MATLAB torque check</span>
                 <span class="sr-only">(opens full-size image in a new tab)</span>
@@ -95,39 +99,43 @@
             </div>
           </div>
           <div class="project-body">
-            <p class="kicker">Robot arm · Oct 2026 – now</p>
-            <h3 id="p-talos">Talos</h3>
+            <div class="project-text">
             <p>A 3D-printed, five-axis desktop arm with a gripper, co-designed and built with a teammate. We drive the real arm from a computer with MuJoCo and Python, and use the same MuJoCo model for simulation and reinforcement learning.</p>
             <p>I wrote the shoulder and elbow torque checks in MATLAB, comparing servo load against stall torque. Held straight out with 200 g at the jaw, the shoulder needs 1.77 N·m. So the arm lifts 200 g with the elbow bent, and only light objects at full reach.</p>
             <p><strong>What went wrong:</strong> the first prints didn’t fit the servos. We rebuilt every pocket from the maker’s servo CAD and set them 0.3 mm oversize, using a printed clearance gauge. A joint that rubbed got its clevis gap doubled to 1.0 mm.</p>
+            </div>
+            <div class="project-data">
             <dl class="specs">
               <div><dt>Axes</dt><dd>5 + gripper</dd></div>
               <div><dt>Reach</dt><dd>402 mm <span class="muted">(target 350)</span></dd></div>
               <div><dt>Servos</dt><dd>6 × STS3215</dd></div>
               <div><dt>Printed parts</dt><dd>8, PLA</dd></div>
+              <div><dt>Tools</dt><dd>SolidWorks, 3D printing, MuJoCo, Python, MATLAB</dd></div>
             </dl>
-            <ul class="tags" aria-label="Tools">
-              <li>SolidWorks</li><li>3D printing</li><li>MuJoCo</li><li>Python</li><li>MATLAB</li>
-            </ul>
             <div class="links">
               <a class="btn btn-ghost btn-sm" href="https://github.com/lucaschi2026-code/Talos" target="_blank" rel="noopener">
                 View repository<span class="sr-only"> (opens in a new tab)</span>
                 <svg class="btn-icon icon-ext" width="14" height="14" aria-hidden="true"><use href="#i-ext"/></svg>
               </a>
             </div>
+            </div>
           </div>
         </article>
 
         <!-- Pickleball Launcher -->
-        <article class="project" aria-labelledby="p-launcher">
+        <article class="project project-flip" aria-labelledby="p-launcher">
+          <header class="project-head">
+            <h3 id="p-launcher">Pickleball Launcher</h3>
+            <p class="meta">Mechanism design · Embedded</p>
+          </header>
           <div class="project-media">
             <a class="shot shot-main" href="img/launcher-build.jpg" target="_blank" rel="noopener">
               <img src="img/launcher-build.jpg" width="648" height="486" loading="lazy" alt="The printed orange launcher assembly on a table next to a cardboard board of motor drivers, an ESP32 and a battery, wired with jumper cables." />
               <span class="chip">Physical build</span>
               <span class="sr-only">(opens full-size image in a new tab)</span>
             </a>
-            <div class="shot-row shot-row-2">
-              <a class="shot shot-dark" href="img/launcher-cad.jpg" target="_blank" rel="noopener">
+            <div class="shot-row shot-row-1">
+              <a class="shot shot-fit shot-cad" href="img/launcher-cad.jpg" target="_blank" rel="noopener">
                 <img src="img/launcher-cad.jpg" width="370" height="412" loading="lazy" alt="CAD model of the launcher: two green flywheels on a pivoting arm, a curved tilt gear sector, and a large pan gear on the base driven by a worm screw." />
                 <span class="chip">Pan and tilt stages</span>
                 <span class="sr-only">(opens full-size image in a new tab)</span>
@@ -135,20 +143,16 @@
             </div>
           </div>
           <div class="project-body">
-            <p class="kicker">Mechanism design · Embedded</p>
-            <h3 id="p-launcher">Pickleball Launcher</h3>
             <p>A two-axis pan/tilt launcher with a 5–10 m range. A wireless ESP32 remote drives the aiming motors and the DC flywheel motors.</p>
-            <p>I designed the gear train and bearing from scratch: 10–20 custom 3D-printed parts, including a worm-gear rotation stage and a 24-roller thrust bearing.</p>
+            <p>I designed the gear train and bearing from scratch: <span class="nowrap">10–20</span> custom 3D-printed parts, including a worm-gear rotation stage and a 24-roller thrust bearing.</p>
             <p><strong>What went wrong:</strong> launches came out weak. I traced it to traction loss between the wheels and the ball, not motor power. It’s diagnosed but not rebuilt yet.</p>
             <dl class="specs">
               <div><dt>Axes</dt><dd>2 (pan / tilt)</dd></div>
               <div><dt>Range</dt><dd>5–10 m</dd></div>
               <div><dt>Printed parts</dt><dd>10–20</dd></div>
               <div><dt>Controller</dt><dd>ESP32</dd></div>
+              <div><dt>Tools</dt><dd>CAD, 3D printing, gear trains, ESP32, failure analysis</dd></div>
             </dl>
-            <ul class="tags" aria-label="Tools">
-              <li>CAD</li><li>3D printing</li><li>Gear trains</li><li>ESP32</li><li>Failure analysis</li>
-            </ul>
             <div class="links">
               <a class="btn btn-ghost btn-sm" href="https://github.com/lucaschi2026-code/Pickle-Ball-Launcher" target="_blank" rel="noopener">
                 View repository<span class="sr-only"> (opens in a new tab)</span>
@@ -164,6 +168,10 @@
 
         <!-- Ninjapad -->
         <article class="project" aria-labelledby="p-ninjapad">
+          <header class="project-head">
+            <h3 id="p-ninjapad">Ninjapad</h3>
+            <p class="meta">PCB design · Enclosure · Firmware</p>
+          </header>
           <div class="project-media">
             <a class="shot shot-main" href="img/ninjapad-photo-1200.webp" target="_blank" rel="noopener">
               <img src="img/ninjapad-photo-1200.webp" width="1200" height="1183" loading="lazy" alt="The finished Ninjapad: nine white keys, a rotary knob, an OLED screen reading NINJAPAD and a XIAO RP2040 board in a white 3D-printed case." />
@@ -171,12 +179,12 @@
               <span class="sr-only">(opens full-size image in a new tab)</span>
             </a>
             <div class="shot-row shot-row-2">
-              <a class="shot shot-dark" href="img/ninjapad-pcb.jpg" target="_blank" rel="noopener">
+              <a class="shot shot-fit shot-pcb" href="img/ninjapad-pcb.jpg" target="_blank" rel="noopener">
                 <img src="img/ninjapad-pcb.jpg" width="608" height="486" loading="lazy" alt="KiCad PCB layout: a three-by-three grid of key switches, a rotary encoder, a four-pin connector and the Seeed XIAO footprint, with four M3 mounting holes." />
                 <span class="chip">KiCad PCB</span>
                 <span class="sr-only">(opens full-size image in a new tab)</span>
               </a>
-              <a class="shot shot-dark" href="img/ninjapad-cad-827.webp" target="_blank" rel="noopener">
+              <a class="shot shot-fit shot-cad" href="img/ninjapad-cad-827.webp" target="_blank" rel="noopener">
                 <img src="img/ninjapad-cad-827.webp" width="827" height="681" loading="lazy" alt="Ninjapad CAD model in Fusion: white top plate over a green PCB with nine switches, the rotary encoder, OLED and microcontroller." />
                 <span class="chip">Fusion enclosure</span>
                 <span class="sr-only">(opens full-size image in a new tab)</span>
@@ -184,8 +192,6 @@
             </div>
           </div>
           <div class="project-body">
-            <p class="kicker">PCB design · Enclosure · Firmware</p>
-            <h3 id="p-ninjapad">Ninjapad</h3>
             <p>A nine-key mechanical macropad with a rotary encoder and an OLED display, built end to end.</p>
             <p>I designed the PCB in KiCad with a diode switch matrix to prevent key ghosting, modelled the enclosure in Autodesk Fusion around printable tolerances and assembly order, hand-soldered every part, and flashed QMK firmware.</p>
             <p><strong>What went wrong:</strong> the first PCB didn’t work. I debugged it with a digital multimeter, then desoldered and reworked it by hand into a working board.</p>
@@ -194,10 +200,8 @@
               <div><dt>Display</dt><dd>OLED</dd></div>
               <div><dt>Matrix</dt><dd>3 × 3, diodes</dd></div>
               <div><dt>Firmware</dt><dd>QMK</dd></div>
+              <div><dt>Tools</dt><dd>KiCad, Autodesk Fusion, soldering, PCB rework, QMK</dd></div>
             </dl>
-            <ul class="tags" aria-label="Tools">
-              <li>KiCad</li><li>Autodesk Fusion</li><li>Soldering</li><li>PCB rework</li><li>QMK</li>
-            </ul>
             <div class="links">
               <a class="btn btn-ghost btn-sm" href="https://github.com/lucaschi2026-code/ninjapad" target="_blank" rel="noopener">
                 View repository<span class="sr-only"> (opens in a new tab)</span>
@@ -210,13 +214,19 @@
             </div>
           </div>
         </article>
+      </div>
+    </section>
 
-        <div class="also">
-          <h3 class="also-title">Hackathon awards</h3>
-          <ul class="also-list">
-            <li class="card">
-              <p class="kicker">Most Impactful · JecHacks · Jul 2026</p>
-              <p class="also-name">FoodRoute</p>
+    <!-- Hackathons -->
+    <section class="section" id="hackathons" aria-labelledby="hack-title">
+      <div class="wrap split">
+        <h2 class="section-title" id="hack-title">Hackathons</h2>
+        <ol class="rows">
+          <li>
+            <p class="when">Jul 2026</p>
+            <div>
+              <h3>FoodRoute</h3>
+              <p class="org">Most Impactful, JecHacks</p>
               <p>A team-built platform that matches Ontario households to food banks by urgency, capacity and drive time. I pitched and demoed it, and it won among 50+ teams.</p>
               <div class="links">
                 <a class="btn btn-ghost btn-sm" href="https://foodroute.vercel.app/" target="_blank" rel="noopener">
@@ -228,47 +238,54 @@
                   <svg class="btn-icon icon-ext" width="14" height="14" aria-hidden="true"><use href="#i-ext"/></svg>
                 </a>
               </div>
-            </li>
-            <li class="card">
-              <p class="kicker">Runner-up · Cursor June Hackathon · Jun 2026</p>
-              <p class="also-name">In-VOICE</p>
+            </div>
+          </li>
+          <li>
+            <p class="when">Jun 2026</p>
+            <div>
+              <h3>In-VOICE</h3>
+              <p class="org">Runner-up, Cursor June Hackathon</p>
               <p>Lets photographers invoice a client on-site by voice. Our team placed runner-up among 50+ teams.</p>
-            </li>
-          </ul>
-        </div>
+            </div>
+          </li>
+        </ol>
       </div>
     </section>
 
     <!-- Experience -->
     <section class="section" id="experience" aria-labelledby="exp-title">
-      <div class="wrap">
+      <div class="wrap split">
         <h2 class="section-title" id="exp-title">Experience</h2>
-        <ol class="timeline">
+        <ol class="rows">
           <li>
             <p class="when">Sep 2026 – now</p>
             <div>
-              <h3>Propulsion Subteam Member <span class="org">Waterloo Rocketry</span></h3>
+              <h3>Propulsion Subteam Member</h3>
+              <p class="org">Waterloo Rocketry</p>
               <p>Working on the team’s 3D-printed centrifugal pump that feeds fuel to the rocket, aiming for 100 psi.</p>
             </div>
           </li>
           <li>
             <p class="when">Jun – Aug 2026</p>
             <div>
-              <h3>Accounting Assistant <span class="org">Ivy Partners LLP</span></h3>
+              <h3>Accounting Assistant</h3>
+              <p class="org">Ivy Partners LLP</p>
               <p>Built AI automations that categorize bookkeeping transactions, saving the firm 5+ hours a week. Prepared 15 corporate tax returns (T2) and year-end financials.</p>
             </div>
           </li>
           <li>
             <p class="when">Jul – Aug 2026</p>
             <div>
-              <h3>Partnerships Lead <span class="org">LarpHacks</span></h3>
+              <h3>Partnerships Lead</h3>
+              <p class="org">LarpHacks</p>
               <p>Secured $15K USD in Sentry subscriptions for a 200+ person hackathon through outreach to 50+ sponsors.</p>
             </div>
           </li>
           <li>
             <p class="when">2017 – now</p>
             <div>
-              <h3>Competitive Golfer <span class="org">UW Varsity Golf</span></h3>
+              <h3>Competitive Golfer</h3>
+              <p class="org">UW Varsity Golf</p>
               <p>Won the Windsor Invitational individually at −5 for UW Varsity, in a field of 60+ players from 11 schools (Oct 2026).</p>
             </div>
           </li>
@@ -278,29 +295,21 @@
 
     <!-- Skills -->
     <section class="section" id="skills" aria-labelledby="skills-title">
-      <div class="wrap">
+      <div class="wrap split">
         <h2 class="section-title" id="skills-title">Skills</h2>
-        <div class="skills">
-          <div class="skill-group">
-            <h3>Design &amp; prototyping</h3>
-            <ul><li>SolidWorks</li><li>Autodesk Fusion</li><li>AutoCAD</li><li>MATLAB</li><li>Technical drawings</li><li>3D printing</li><li>Mechanism design</li><li>Failure analysis</li></ul>
-          </div>
-          <div class="skill-group">
-            <h3>Electronics &amp; embedded</h3>
-            <ul><li>KiCad (PCB design)</li><li>Soldering &amp; desoldering</li><li>PCB rework</li><li>Digital multimeter</li><li>ESP32</li><li>Arduino</li><li>QMK firmware</li></ul>
-          </div>
-          <div class="skill-group">
-            <h3>Software</h3>
-            <ul><li>C++</li><li>Python</li><li>MuJoCo</li></ul>
-          </div>
-        </div>
+        <dl class="skills">
+          <div><dt>Design &amp; prototyping</dt><dd>SolidWorks, Autodesk Fusion, AutoCAD, MATLAB, technical drawings, 3D printing, mechanism design, failure analysis</dd></div>
+          <div><dt>Electronics &amp; embedded</dt><dd>KiCad (PCB design), soldering &amp; desoldering, PCB rework, digital multimeter, ESP32, Arduino, QMK firmware</dd></div>
+          <div><dt>Software</dt><dd>C++, Python, MuJoCo</dd></div>
+        </dl>
       </div>
     </section>
 
     <!-- Contact -->
     <section class="section contact" id="contact" aria-labelledby="contact-title">
-      <div class="wrap">
+      <div class="wrap split">
         <h2 class="section-title" id="contact-title">Contact</h2>
+        <div class="contact-body">
         <p class="contact-lede">Email is the fastest way to reach me.</p>
         <p class="contact-email">l6chi@uwaterloo.ca</p>
         <div class="actions">
@@ -319,6 +328,7 @@
           <li><a class="btn btn-ghost btn-sm" href="https://github.com/lucaschi2026-code" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in a new tab)</span><svg class="btn-icon icon-ext" width="14" height="14" aria-hidden="true"><use href="#i-ext"/></svg></a></li>
           <li><a class="btn btn-ghost btn-sm" href="https://www.instagram.com/lchi_builds" target="_blank" rel="noopener">Instagram<span class="sr-only"> (opens in a new tab)</span><svg class="btn-icon icon-ext" width="14" height="14" aria-hidden="true"><use href="#i-ext"/></svg></a></li>
         </ul>
+        </div>
       </div>
     </section>
   </main>
@@ -326,10 +336,12 @@
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <p>© 2026 Lucas Chi</p>
+      <button class="nav-link flow-toggle" id="flow-toggle" type="button" hidden>Pause background</button>
       <a class="nav-link" href="#top">Back to top</a>
     </div>
   </footer>
 
+  <script src="flow.js" defer></script>
   <script>
     // Copy email: swap the label to "Copied" for a moment. Rapid clicks just restart the timer.
     (function () {
